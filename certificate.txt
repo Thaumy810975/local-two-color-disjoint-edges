@@ -1,0 +1,10 @@
+Degree-square recurrence: 33868 labeled graphs checked.
+n = 1: 0 (direct enumeration).
+n = 2: 0 (direct enumeration).
+n = 3: 0 (direct enumeration).
+n = 4: 0 (direct enumeration).
+n = 5: 2 (direct enumeration).
+n = 6: 6 (direct enumeration).
+n = 7: 20 (direct enumeration).
+n = 8 through 30: 45, 81, 150, 246, 369, 561, 803, 1095, 1505, 1995, 2565, 3315, 4182, 5166, 6405, 7805, 9366, 11270, 13386, 15714, 18486, 21528, 24840
+PASS: all minima and witnesses checked.

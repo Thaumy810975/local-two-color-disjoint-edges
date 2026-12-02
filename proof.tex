@@ -1,0 +1,310 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\hypersetup{pdftitle={Disjoint pairs in locally colored complete graphs},pdfauthor={Zhang Weizhi}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{Disjoint pairs in locally colored complete graphs}
+\author{Zhang Weizhi\\Capital Medical University}
+\date{2 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Color the edges of $K_n$ with at most $n$ colors so that at most
+$m$ colors occur at each vertex. Let $F_m(n)$ be the minimum number
+of unordered disjoint same-color edge pairs. For $m=2$ we give an
+exact recurrence with a polynomial-time algorithm that also
+constructs an optimal coloring. We prove $F_2(n)=n^4/24+O(n^3)$
+and a lower bound for arbitrary $m$. The exact value $F_2(5)=2$
+is below the proposed bound of three in Wiesner's question.
+\end{abstract}
+
+\section{Problem and five-vertex example}
+
+Wiesner asks for the number of unordered pairs of disjoint
+two-element subsets in a common group~\cite{wiesner}. The
+$\binom n2$ subsets of $[n]$ are grouped into $n$ labeled groups,
+some of which may be empty. Identify them with the edges of
+$K_n$ and the groups with colors $1,\ldots,n$. Each vertex
+sees at most $m$ distinct colors on its incident edges. Define
+$F_m(n)$ to be the minimum count for $n\ge1$ and $1\le m\le n$.
+There are no edge pairs for $n<4$.
+
+For $n=5$ and $m=2$, take the three nonempty color classes
+\[
+ \{12,13\},\qquad \{14,15,45\},\qquad
+ \{23,24,25,34,35\},
+\]
+where $ij$ denotes the edge $\{i,j\}$. They use all ten edges
+exactly once. Vertex $1$ sees the first two colors. Vertices $2,3$
+see the first and third, and vertices $4,5$ see the second and
+third. The first class is a star and the second a triangle, so
+neither has a disjoint pair. In the third class, $23$ meets all
+other edges, and the four remaining edges form a complete bipartite
+graph with two vertices on each side. Its only disjoint pairs
+are $\{24,35\}$ and $\{25,34\}$. The count is two, while the
+proposed formula in the question gives
+$\binom42\binom22/2=3$. Bogdanov had already identified a
+failure of the proposed bound in the question's comments.
+
+\section{Counting identities and palette structure}
+
+Write $P(H)$ for the number of unordered disjoint edge pairs in a
+simple graph $H$, and $d_H(v)$ for the degree of vertex $v$.
+Distinct edges share at most one vertex, so with $e=|E(H)|$,
+\begin{equation}\label{eq:count}
+ P(H)=\binom e2-\sum_v\binom{d_H(v)}2.
+\end{equation}
+In $K_n$ this equals $P(K_n)=3\binom n4$, by grouping pairs
+according to their four endpoints. Throughout, $\binom tk=0$ for
+$0\le t<k$.
+
+For $n\ge2$ the palette at a vertex is the set of incident
+colors. With $m=2$, these are nonempty sets of size at most two.
+The two palettes of any distinct vertices intersect in the
+color of their joining edge. The resulting dichotomy is
+Proposition 6 of Gy\'arf\'as, Lehel, Schelp and Tuza~\cite{gyarfas}.
+Here is the argument. A singleton palette gives a common
+color. Otherwise all palettes have size two. If all are the
+same they have a common color. If there is no common color,
+choose two palettes $\{a,b\}$ and $\{a,c\}$ with $b\ne c$,
+and one without $a$. To meet both chosen palettes, the third
+must be $\{b,c\}$. To meet all three, each two-element palette
+must have two of $a,b,c$, because a single one of these colors
+misses the palette of the other two. Consequently either there
+is a common color or the three palettes $\{a,b\},\{a,c\},
+\{b,c\}$ all occur and exhaust the vertices.
+
+\section{Maximum squared degree sum}
+
+Let $M(s,e)$ be the maximum of $\sum_v d(v)^2$ over simple
+graphs with $s$ vertices and $e$ edges, for $0\le e\le\binom s2$.
+This is equivalent to the adjacent-pair maximization of
+Ahlswede and Katona~\cite{ak}, by $\sum_v d(v)=2e$.
+The following recurrence suffices here. Start with $M(0,0)=0$,
+and for $s\ge1$ use
+\begin{equation}\label{eq:degrees}
+ M(s,e)=\max\left\{M(s-1,e),\
+ M(s-1,e-s+1)+4(e-s+1)+s(s-1)\right\},
+\end{equation}
+omitting terms whose smaller graph has an invalid edge count.
+
+To prove it, take a graph attaining $M(s,e)$. If $d(u)\ge d(v)$
+and $w$ is a neighbor of $v$ distinct from $u$ that is not
+adjacent to $u$, replace $vw$ by $uw$. This preserves the
+edge count and changes the squared degree sum by
+$2(d(u)-d(v))+2>0$. Therefore an extremal graph permits
+no such replacement. Let $u$ have maximum degree.
+If $v$ is not adjacent to $u$ and has a neighbor $w$, then
+$w\ne u$ and the edge $wv$ could be replaced by $uv$,
+because $d(u)\ge d(w)$. Thus $v$ is isolated. This proves
+that some vertex is isolated or $u$ is universal.
+Removing an isolated vertex leaves degrees unchanged.
+Removing a universal vertex leaves $e'=e-s+1$ edges,
+and reinserting it increases the squared sum by
+$2(2e')+(s-1)+(s-1)^2=4e'+s(s-1)$.
+Conversely, each valid term is realized by extending a maximizing
+smaller graph in the stated way. Retaining the maximizing choice
+also reconstructs a graph.
+
+\section{Exact computation when \texorpdfstring{$m=2$}{m=2}}
+
+\subsection{A common color}
+
+Call the common color $0$. Group vertices by their other
+color, assigning vertices whose palettes are just $\{0\}$ to
+singleton groups. Between groups all edges have color $0$.
+Within a group of size $s_i$ let $H_i$ be the graph of
+other-color edges, and write $e_i=|E(H_i)|$ and $k=\sum_i e_i$.
+Conversely, arbitrary graphs $H_i$ on disjoint vertex groups
+give an admissible coloring. There are at most
+$1+\lfloor n/2\rfloor\le n$ colors for $n\ge2$, since an
+other-color graph must contain an edge to add a color.
+If there are multiple groups, every vertex is incident to a
+cross edge of color $0$. With one group, at most two colors
+occur, and the intersection property of the palettes forces
+a common color.
+
+Let $D=\binom{n-2}{2}$. Removing the $k$ other-color edges
+from the full graph deletes $Dk$ incidences with a disjoint
+partner. A pair consisting of two removed edges was counted
+twice. The number of those pairs is
+$\sum_i P(H_i)+\sum_{i<j} e_i e_j$, since edges in different
+groups are disjoint. Adding the disjoint pairs in the
+other colors yields
+$P(K_n)-Dk+2\sum_i P(H_i)+\sum_{i<j}e_i e_j$.
+For fixed group sizes and edge counts use \eqref{eq:count}
+and maximize the degree squares in every group. The
+minimum for these data is
+\begin{equation}\label{eq:common}
+ P(K_n)-Dk+\frac{k^2+\sum_i w(s_i,e_i)}{2},
+ \qquad
+ w(s,e)=e^2+2e-2M(s,e).
+\end{equation}
+The numerator of the last term is even, since
+$k^2+\sum_i e_i^2$ is even when $k=\sum_i e_i$.
+
+Let $W(t,k)$ minimize $\sum_i w(s_i,e_i)$ over groups on
+$t$ vertices with total $k$ other-color edges. Put $W(0,0)=0$.
+For $t\ge1$, take the minimum of
+\[
+ W(t-s,k-e)+w(s,e)
+\]
+over $1\le s\le t$ and $0\le e\le\binom s2$ with a valid
+smaller state. Appending the last group proves the recurrence
+and allows reconstruction. Minimize \eqref{eq:common} with
+$\sum_i w(s_i,e_i)=W(n,k)$ over $k$.
+
+\subsection{Three palettes}
+
+Let $X,Y,Z$ have palettes $\{a,b\},\{a,c\},\{b,c\}$ and
+positive sizes $p,q,r$. We can require $p\le q\le r$ by
+reordering the groups and renaming the colors on the
+edges between them. The cross colors on $XY,XZ,YZ$ are
+respectively $a,b,c$. Let $x$ and $y$ count $a$-edges within
+$X$ and $Y$, and let $z$ count $b$-edges within $Z$. The
+color edge counts are
+\[
+ e_a=pq+x+y,\quad
+ e_b=pr+\binom p2-x+z,\quad
+ e_c=qr+\binom q2+\binom r2-y-z.
+\]
+Here each of $x,y,z$ ranges independently from zero to the
+number of internal edges of its group.
+
+For a group of size $s$, let $i$ count its internal edges of
+the first color and let $u,v$ be the two external degrees
+at each vertex. If a vertex has degree $d$ in the internal
+first-color graph, its incident same-color edge pairs number
+$\binom{u+d}2+\binom{v+s-1-d}2$. By expanding the quadratics
+and using $\sum d=2i$, the maximum over graphs with $i$
+edges is
+\[
+ J(s,i,u,v)=s\left[\binom u2+\binom{v+s-1}2\right]
+              +2i(u-v-s+1)+M(s,i).
+\]
+The choices of maximizing graphs in the three groups are
+independent. Thus \eqref{eq:count} gives the minimum for fixed
+$p,q,r,x,y,z$ as
+\begin{equation}\label{eq:triangle}
+ \binom{e_a}{2}+\binom{e_b}{2}+\binom{e_c}{2}
+ -J(p,x,q,r)-J(q,y,p,r)-J(r,z,p,q).
+\end{equation}
+Minimizing over these integer parameters gives the optimum
+with three palettes. Every coloring in this case has the
+prescribed structure, and the graphs attaining $M$ realize
+the calculated value for each choice of parameters.
+
+\subsection{Putting the cases together}
+
+\begin{theorem}\label{thm:algorithm}
+For every $n\ge2$, $F_2(n)$ equals the smaller of the two
+applicable minima \eqref{eq:common} and \eqref{eq:triangle}.
+This computes both the minimum and a realizing coloring
+in $O(n^6)$ arithmetic operations.
+\end{theorem}
+
+The case with three palettes applies for $n\ge3$. On one
+vertex the edge-free coloring has score zero, which the
+implementation accepts as a boundary input.
+The table $M$ has $O(n^3)$ states and constant work per
+state. The common-color minimization has $O(n^3)$ states,
+each with at most $O(n^3)$ choices of $(s,e)$. For
+\eqref{eq:triangle}, fix the sizes and $x,y$. If $B=e_b-z$ and
+$C=e_c+z$, then
+$\binom{B+z}2+\binom{C-z}2=\binom B2+\binom C2+(B-C)z+z^2$.
+Thus the $z$-dependent part to minimize is
+\[
+ z^2-M(r,z)+h z,\qquad h=B-C-2(p-q-r+1).
+\]
+Cache the minimum and a minimizing $z$ for each $(r,h)$.
+There are $O(n^3)$ such pairs because $1\le r\le n$ and
+$|h|=O(n^2)$. A search over $z$ costs $O(n^2)$ per pair.
+There are $O(n^6)$ combinations of sizes and $x,y$,
+so this case also uses $O(n^6)$ arithmetic operations.
+All stored costs and edge counts have $O(\log n)$ bits.
+
+\section{Lower bounds and the leading term}
+
+Write $N=\binom n2>0$, and let $p_i=e_i/N$ be the edge
+fraction of color $i$. For each vertex $\sum_i d_i=n-1$,
+and $\sum_i\binom{d_i}2\le\binom{n-1}2$ by counting
+adjacent pairs without the color restriction. From
+\eqref{eq:count}, the total score is therefore at least
+\begin{equation}\label{eq:lower}
+ \frac{N^2}{2}\sum_i p_i^2-\frac N2-n\binom{n-1}2.
+\end{equation}
+For arbitrary $m$, let $s_i$ be the number of vertices
+seeing color $i$. Then $\sum_i s_i\le mn$ and
+$p_i\le\binom{s_i}{2}/N\le(s_i/n)^2$, the last inequality
+following from $s_i\le n$. H\"older's inequality gives
+\[
+ \sum_i p_i
+ \le \left(\sum_i\sqrt{p_i}\right)^{2/3}
+      \left(\sum_i p_i^2\right)^{1/3}.
+\]
+The first sum on the right is at most $m$, and
+$\sum_i p_i=1$. Consequently $\sum_i p_i^2\ge1/m^2$,
+giving a general lower bound via \eqref{eq:lower}.
+
+For $m=2$ we can improve the last bound to $1/3$. With
+three palettes there are three colors, so Cauchy's inequality
+gives this directly. With a common color, put $p=p_0$.
+The other colors have disjoint supports, hence
+$\sum_{i\ne0}\sqrt{p_i}\le1$. Applying H\"older to those
+colors gives $\sum_i p_i^2\ge p^2+(1-p)^3$.
+For $y\ge0$, the tangent bound
+$y^3\ge 3y/4-1/4$ follows from convexity at $y=1/2$.
+It follows that $p^2+(1-p)^3\ge p^2-3p/4+1/2
+\ge23/64>1/3$. Thus \eqref{eq:lower} implies
+$F_2(n)\ge n^4/24-O(n^3)$.
+
+For the reverse bound, take three groups of sizes differing
+by at most one. Use colors $a,b,c$ respectively on
+$XY,XZ,YZ$, and color the internal edges of $Y,X,Z$ entirely
+with $a,b,c$, respectively. Each vertex sees at most two
+colors. Each cross edge count is $n^2/9+O(n)$ and each
+internal edge count is $n^2/18+O(n)$. Therefore each color
+has $n^2/6+O(n)$ edges. The number of same-color disjoint
+pairs is at most the number of same-color edge pairs,
+$n^4/24+O(n^3)$ by summing $\binom{e_i}2$. This proves the
+asymptotic formula.
+
+\section{Verification and acknowledgments}
+
+The supplied optimizer uses only exact integers. The verification
+program independently enumerates all simple graphs through six
+vertices to test \eqref{eq:degrees}, enumerates local colorings
+through seven vertices to check the minima, and counts the
+disjoint pairs in the optimizing colorings through thirty
+vertices. For $n=1,\ldots,7$ the values are $0,0,0,0,2,6,20$.
+A standalone script checks the five-vertex example directly
+from its five groups. These checks supplement the proof of
+the recurrence for arbitrary $n$.
+
+Zhang Weizhi directed the investigation. OpenAI Codex developed the
+counting argument and algorithms, wrote and ran the software,
+and drafted the materials. The argument and code are supplied
+for independent review. No independent human review has been recorded.
+
+\begin{thebibliography}{9}
+\bibitem{wiesner} F.~Wiesner, \emph{Simpler lower bound for couples of
+disjoint sets}, MathOverflow question 455668, 2023.
+\href{https://mathoverflow.net/questions/455668/simpler-lower-bound-for-couples-of-disjoint-sets}{Question and comments}.
+\bibitem{gyarfas} A.~Gy\'arf\'as, J.~Lehel, R.~H. Schelp, and Zs.~Tuza,
+\emph{Ramsey numbers for local colorings}, Graphs and Combinatorics
+3 (1987), 267--277.
+\href{https://www.renyi.hu/~gyarfas/Cikkek/27_GyarfasLehelSchelpTuza_RamseyNumbersForLocalColorings.pdf}{Author's copy}.
+\bibitem{ak} R.~Ahlswede and G.~O.~H. Katona, \emph{Graphs with maximal
+number of adjacent pairs of edges}, Acta Mathematica Academiae
+Scientiarum Hungaricae 32 (1978), 97--120.
+\href{https://www.math.uni-bielefeld.de/ahlswede/homepage/public/31.pdf}{Author's copy}.
+\end{thebibliography}
+\end{document}
